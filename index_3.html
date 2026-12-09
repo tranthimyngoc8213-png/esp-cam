@@ -97,32 +97,39 @@ function setState(on, text) {
 }
 
 // ---- BLE ----
+
 $('btnConnect').onclick = async () => {
   if (!navigator.bluetooth) {
-    alert('Trình duyệt này không hỗ trợ Web Bluetooth. Hãy dùng Chrome trên Android (iPhone: dùng app Bluefy).');
-    return;
-  }
-  try {
-    device = await navigator.bluetooth.requestDevice({
-      acceptAllDevices: true,
-      filters: [{ services: [SERVICE] }]
-      });
-    });
-    device.addEventListener('gattserverdisconnected', () => {
-      setState(false, 'Mất kết nối'); log('Mất kết nối BLE');
-    });
-    const server = await device.gatt.connect();
-    const svc = await server.getPrimaryService(SERVICE);
-    rxChar = await svc.getCharacteristic(RX_UUID);
-    txChar = await svc.getCharacteristic(TX_UUID);
-    await txChar.startNotifications();
-    txChar.addEventListener('characteristicvaluechanged', onNotify);
-    setState(true, 'Đã kết nối: ' + device.name);
-    log('Đã kết nối. Bấm nút BOOT trên ESP32 để chụp.');
-  } catch (e) {
-    log('Lỗi kết nối: ' + e.message);
-  }
-};
+      alert('Trình duyệt không hỗ trợ Bluetooth');
+          return;
+            }
+
+              try {
+                  device = await navigator.bluetooth.requestDevice({
+                        acceptAllDevices: true,
+                        optionalServices: [SERVICE]
+                            });
+
+                                device.addEventListener('gattserverdisconnected', () => {
+                                      setState(false, 'Mất kết nối');
+                                          });
+
+                                              const server = await device.gatt.connect();
+                                                  const svc = await server.getPrimaryService(SERVICE);
+                                                      rxChar = await svc.getCharacteristic(RX_UUID);
+                                                          txChar = await svc.getCharacteristic(TX_UUID);
+
+                                                              await txChar.startNotifications();
+                                                                  txChar.addEventListener('characteristicvaluechanged', onNotify);
+
+                                                                      setState(true, 'Đã kết nối');
+                                                                          log('Đã kết nối. Bấm nút BOOT trên ESP32 để chụp.');
+
+                                                                            } catch (e) {
+                                                                             log('Lỗi kết nối: ' + e.message);
+                                                                                  }
+                                                                                  };
+
 
 function onNotify(ev) {
   const dv = ev.target.value;
