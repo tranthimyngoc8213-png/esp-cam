@@ -105,7 +105,8 @@ $('btnConnect').onclick = async () => {
   try {
     device = await navigator.bluetooth.requestDevice({
       acceptAllDevices: true,
-      optionalServices: [SERVICE]
+      filters: [{ services: [SERVICE] }]
+      });
     });
     device.addEventListener('gattserverdisconnected', () => {
       setState(false, 'Mất kết nối'); log('Mất kết nối BLE');
