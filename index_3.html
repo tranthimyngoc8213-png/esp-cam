@@ -104,7 +104,7 @@ $('btnConnect').onclick = async () => {
   }
   try {
     device = await navigator.bluetooth.requestDevice({
-      filters: [{ namePrefix: 'ESP32-CAM' }],
+      acceptAllDevices: true,
       optionalServices: [SERVICE]
     });
     device.addEventListener('gattserverdisconnected', () => {
